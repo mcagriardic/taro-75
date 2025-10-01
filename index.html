@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taro 75 LeetCode Questions</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        .controls {
+            padding: 20px 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+        
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        select, input {
+            padding: 8px 12px;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        
+        .stats {
+            margin-left: auto;
+            font-size: 14px;
+            color: #6c757d;
+            font-weight: 500;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            padding: 0 30px 30px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        
+        td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #f1f3f5;
+        }
+        
+        tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .ranking {
+            font-weight: 600;
+            color: #667eea;
+            font-size: 16px;
+            width: 80px;
+        }
+        
+        .question-cell {
+            min-width: 300px;
+        }
+        
+        .question-link {
+            color: #212529;
+            text-decoration: none;
+            font-weight: 500;
+            display: block;
+            transition: color 0.2s;
+        }
+        
+        .question-link:hover {
+            color: #667eea;
+            text-decoration: underline;
+        }
+        
+        .difficulty {
+            width: 120px;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .easy {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .medium {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .hard {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .checkbox-cell {
+            width: 50px;
+            text-align: center;
+        }
+        
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Taro 75 - LeetCode Questions</h1>
+            <p>Scientifically calculated list of most frequently asked DSA problems</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn btn-primary" onclick="exportToCSV()">📥 Export to CSV</button>
+            <button class="btn btn-secondary" onclick="copyToClipboard()">📋 Copy All</button>
+            
+            <div class="filter-group">
+                <label>Filter:</label>
+                <select id="difficultyFilter" onchange="filterTable()">
+                    <option value="all">All Difficulties</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label>Search:</label>
+                <input type="text" id="searchInput" placeholder="Search questions..." onkeyup="filterTable()">
+            </div>
+            
+            <div class="stats">
+                <span id="completedCount">0</span> / <span id="totalCount">75</span> completed
+                (<span id="percentComplete">0</span>%)
+            </div>
+        </div>
+        
+        <div class="table-container">
+            <table id="questionsTable">
+                <thead>
+                    <tr>
+                        <th class="checkbox-cell">✓</th>
+                        <th class="ranking">Rank</th>
+                        <th class="question-cell">Question</th>
+                        <th class="difficulty">Difficulty</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            { rank: 1, name: "Two Sum", difficulty: "Easy", url: "https://leetcode.com/problems/two-sum/" },
+            { rank: 2, name: "LRU Cache", difficulty: "Medium", url: "https://leetcode.com/problems/lru-cache/" },
+            { rank: 3, name: "Merge Intervals", difficulty: "Medium", url: "https://leetcode.com/problems/merge-intervals/" },
+            { rank: 4, name: "Best Time to Buy and Sell Stock", difficulty: "Easy", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/" },
+            { rank: 5, name: "Longest Substring Without Repeating Characters", difficulty: "Medium", url: "https://leetcode.com/problems/longest-substring-without-repeating-characters/" },
+            { rank: 6, name: "Valid Parentheses", difficulty: "Easy", url: "https://leetcode.com/problems/valid-parentheses/" },
+            { rank: 7, name: "Number of Islands", difficulty: "Medium", url: "https://leetcode.com/problems/number-of-islands/" },
+            { rank: 8, name: "Group Anagrams", difficulty: "Medium", url: "https://leetcode.com/problems/group-anagrams/" },
+            { rank: 9, name: "Trapping Rain Water", difficulty: "Hard", url: "https://leetcode.com/problems/trapping-rain-water/" },
+            { rank: 10, name: "Longest Palindromic Substring", difficulty: "Medium", url: "https://leetcode.com/problems/longest-palindromic-substring/" },
+            { rank: 11, name: "Top K Frequent Elements", difficulty: "Medium", url: "https://leetcode.com/problems/top-k-frequent-elements/" },
+            { rank: 12, name: "Median of Two Sorted Arrays", difficulty: "Hard", url: "https://leetcode.com/problems/median-of-two-sorted-arrays/" },
+            { rank: 13, name: "3Sum", difficulty: "Medium", url: "https://leetcode.com/problems/3sum/" },
+            { rank: 14, name: "Subarray Sum Equals K", difficulty: "Medium", url: "https://leetcode.com/problems/subarray-sum-equals-k/" },
+            { rank: 15, name: "Merge k Sorted Lists", difficulty: "Hard", url: "https://leetcode.com/problems/merge-k-sorted-lists/" },
+            { rank: 16, name: "Longest Common Prefix", difficulty: "Easy", url: "https://leetcode.com/problems/longest-common-prefix/" },
+            { rank: 17, name: "Search in Rotated Sorted Array", difficulty: "Medium", url: "https://leetcode.com/problems/search-in-rotated-sorted-array/" },
+            { rank: 18, name: "Maximum Subarray", difficulty: "Medium", url: "https://leetcode.com/problems/maximum-subarray/" },
+            { rank: 19, name: "Rotate Image", difficulty: "Medium", url: "https://leetcode.com/problems/rotate-image/" },
+            { rank: 20, name: "Spiral Matrix", difficulty: "Medium", url: "https://leetcode.com/problems/spiral-matrix/" },
+            { rank: 21, name: "Add Two Numbers", difficulty: "Medium", url: "https://leetcode.com/problems/add-two-numbers/" },
+            { rank: 22, name: "Kth Largest Element in an Array", difficulty: "Medium", url: "https://leetcode.com/problems/kth-largest-element-in-an-array/" },
+            { rank: 23, name: "Generate Parentheses", difficulty: "Medium", url: "https://leetcode.com/problems/generate-parentheses/" },
+            { rank: 24, name: "Rotting Oranges", difficulty: "Medium", url: "https://leetcode.com/problems/rotting-oranges/" },
+            { rank: 25, name: "Find First and Last Position of Element in Sorted Array", difficulty: "Medium", url: "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/" },
+            { rank: 26, name: "Merge Sorted Array", difficulty: "Easy", url: "https://leetcode.com/problems/merge-sorted-array/" },
+            { rank: 27, name: "Roman to Integer", difficulty: "Easy", url: "https://leetcode.com/problems/roman-to-integer/" },
+            { rank: 28, name: "House Robber", difficulty: "Medium", url: "https://leetcode.com/problems/house-robber/" },
+            { rank: 29, name: "Palindrome Number", difficulty: "Easy", url: "https://leetcode.com/problems/palindrome-number/" },
+            { rank: 30, name: "Move Zeroes", difficulty: "Easy", url: "https://leetcode.com/problems/move-zeroes/" },
+            { rank: 31, name: "Container With Most Water", difficulty: "Medium", url: "https://leetcode.com/problems/container-with-most-water/" },
+            { rank: 32, name: "Meeting Rooms II", difficulty: "Medium", url: "https://leetcode.com/problems/meeting-rooms-ii/" },
+            { rank: 33, name: "Coin Change", difficulty: "Medium", url: "https://leetcode.com/problems/coin-change/" },
+            { rank: 34, name: "Valid Anagram", difficulty: "Easy", url: "https://leetcode.com/problems/valid-anagram/" },
+            { rank: 35, name: "Product of Array Except Self", difficulty: "Medium", url: "https://leetcode.com/problems/product-of-array-except-self/" },
+            { rank: 36, name: "Longest Consecutive Sequence", difficulty: "Medium", url: "https://leetcode.com/problems/longest-consecutive-sequence/" },
+            { rank: 37, name: "Koko Eating Bananas", difficulty: "Medium", url: "https://leetcode.com/problems/koko-eating-bananas/" },
+            { rank: 38, name: "Jump Game", difficulty: "Medium", url: "https://leetcode.com/problems/jump-game/" },
+            { rank: 39, name: "Integer to Roman", difficulty: "Medium", url: "https://leetcode.com/problems/integer-to-roman/" },
+            { rank: 40, name: "Course Schedule", difficulty: "Medium", url: "https://leetcode.com/problems/course-schedule/" },
+            { rank: 41, name: "Minimum Window Substring", difficulty: "Hard", url: "https://leetcode.com/problems/minimum-window-substring/" },
+            { rank: 42, name: "Reverse Linked List", difficulty: "Easy", url: "https://leetcode.com/problems/reverse-linked-list/" },
+            { rank: 43, name: "Next Permutation", difficulty: "Medium", url: "https://leetcode.com/problems/next-permutation/" },
+            { rank: 44, name: "Sliding Window Maximum", difficulty: "Hard", url: "https://leetcode.com/problems/sliding-window-maximum/" },
+            { rank: 45, name: "Course Schedule II", difficulty: "Medium", url: "https://leetcode.com/problems/course-schedule-ii/" },
+            { rank: 46, name: "Merge Two Sorted Lists", difficulty: "Easy", url: "https://leetcode.com/problems/merge-two-sorted-lists/" },
+            { rank: 47, name: "Valid Palindrome", difficulty: "Easy", url: "https://leetcode.com/problems/valid-palindrome/" },
+            { rank: 48, name: "Remove Duplicates from Sorted Array", difficulty: "Easy", url: "https://leetcode.com/problems/remove-duplicates-from-sorted-array/" },
+            { rank: 49, name: "Find Peak Element", difficulty: "Medium", url: "https://leetcode.com/problems/find-peak-element/" },
+            { rank: 50, name: "Word Ladder", difficulty: "Hard", url: "https://leetcode.com/problems/word-ladder/" },
+            { rank: 51, name: "Best Time to Buy and Sell Stock II", difficulty: "Medium", url: "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-ii/" },
+            { rank: 52, name: "Subsets", difficulty: "Medium", url: "https://leetcode.com/problems/subsets/" },
+            { rank: 53, name: "Rotate Array", difficulty: "Medium", url: "https://leetcode.com/problems/rotate-array/" },
+            { rank: 54, name: "Min Stack", difficulty: "Medium", url: "https://leetcode.com/problems/min-stack/" },
+            { rank: 55, name: "Word Break", difficulty: "Medium", url: "https://leetcode.com/problems/word-break/" },
+            { rank: 56, name: "Word Search", difficulty: "Medium", url: "https://leetcode.com/problems/word-search/" },
+            { rank: 57, name: "Contains Duplicate", difficulty: "Easy", url: "https://leetcode.com/problems/contains-duplicate/" },
+            { rank: 58, name: "Longest Increasing Subsequence", difficulty: "Medium", url: "https://leetcode.com/problems/longest-increasing-subsequence/" },
+            { rank: 59, name: "Reorganize String", difficulty: "Medium", url: "https://leetcode.com/problems/reorganize-string/" },
+            { rank: 60, name: "Climbing Stairs", difficulty: "Easy", url: "https://leetcode.com/problems/climbing-stairs/" },
+            { rank: 61, name: "String Compression", difficulty: "Medium", url: "https://leetcode.com/problems/string-compression/" },
+            { rank: 62, name: "Sort Colors", difficulty: "Medium", url: "https://leetcode.com/problems/sort-colors/" },
+            { rank: 63, name: "Jump Game II", difficulty: "Medium", url: "https://leetcode.com/problems/jump-game-ii/" },
+            { rank: 64, name: "Decode String", difficulty: "Medium", url: "https://leetcode.com/problems/decode-string/" },
+            { rank: 65, name: "Binary Tree Maximum Path Sum", difficulty: "Hard", url: "https://leetcode.com/problems/binary-tree-maximum-path-sum/" },
+            { rank: 66, name: "Copy List with Random Pointer", difficulty: "Medium", url: "https://leetcode.com/problems/copy-list-with-random-pointer/" },
+            { rank: 67, name: "Valid Sudoku", difficulty: "Medium", url: "https://leetcode.com/problems/valid-sudoku/" },
+            { rank: 68, name: "Letter Combinations of a Phone Number", difficulty: "Medium", url: "https://leetcode.com/problems/letter-combinations-of-a-phone-number/" },
+            { rank: 69, name: "Daily Temperatures", difficulty: "Medium", url: "https://leetcode.com/problems/daily-temperatures/" },
+            { rank: 70, name: "Candy", difficulty: "Hard", url: "https://leetcode.com/problems/candy/" },
+            { rank: 71, name: "Pow(x, n)", difficulty: "Medium", url: "https://leetcode.com/problems/powx-n/" },
+            { rank: 72, name: "LFU Cache", difficulty: "Hard", url: "https://leetcode.com/problems/lfu-cache/" },
+            { rank: 73, name: "Simplify Path", difficulty: "Medium", url: "https://leetcode.com/problems/simplify-path/" },
+            { rank: 74, name: "Basic Calculator", difficulty: "Hard", url: "https://leetcode.com/problems/basic-calculator/" },
+            { rank: 75, name: "Majority Element", difficulty: "Easy", url: "https://leetcode.com/problems/majority-element/" }
+        ];
+
+        let completedQuestions = new Set();
+
+        function renderTable() {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td class="checkbox-cell">
+                        <input type="checkbox" id="check-${index}" onchange="updateProgress()" ${completedQuestions.has(index) ? 'checked' : ''}>
+                    </td>
+                    <td class="ranking">#${q.rank}</td>
+                    <td class="question-cell">
+                        <a href="${q.url}" target="_blank" class="question-link">${q.name}</a>
+                    </td>
+                    <td class="difficulty">
+                        <span class="badge ${q.difficulty.toLowerCase()}">${q.difficulty}</span>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            completedQuestions.clear();
+            questions.forEach((q, index) => {
+                const checkbox = document.getElementById(`check-${index}`);
+                if (checkbox && checkbox.checked) {
+                    completedQuestions.add(index);
+                }
+            });
+            
+            const completed = completedQuestions.size;
+            const total = questions.length;
+            const percent = Math.round((completed / total) * 100);
+            
+            document.getElementById('completedCount').textContent = completed;
+            document.getElementById('totalCount').textContent = total;
+            document.getElementById('percentComplete').textContent = percent;
+            document.getElementById('progressBar').style.width = percent + '%';
+            
+            localStorage.setItem('taro75Progress', JSON.stringify([...completedQuestions]));
+        }
+
+        function loadProgress() {
+            const saved = localStorage.getItem('taro75Progress');
+            if (saved) {
+                completedQuestions = new Set(JSON.parse(saved));
+            }
+        }
+
+        function filterTable() {
+            const diffFilter = document.getElementById('difficultyFilter').value;
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const rows = document.querySelectorAll('#tableBody tr');
+            
+            rows.forEach(row => {
+                const difficulty = row.querySelector('.badge').textContent;
+                const questionName = row.querySelector('.question-link').textContent.toLowerCase();
+                
+                const matchesDiff = diffFilter === 'all' || difficulty === diffFilter;
+                const matchesSearch = questionName.includes(searchText);
+                
+                row.style.display = (matchesDiff && matchesSearch) ? '' : 'none';
+            });
+        }
+
+        function exportToCSV() {
+            let csv = 'Ranking,Question,Difficulty,LeetCode URL\n';
+            questions.forEach(q => {
+                csv += `${q.rank},"${q.name}",${q.difficulty},${q.url}\n`;
+            });
+            
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'taro-75-questions.csv';
+            a.click();
+            window.URL.revokeObjectURL(url);
+        }
+
+        function copyToClipboard() {
+            let text = 'Ranking\tQuestion\tDifficulty\tLeetCode URL\n';
+            questions.forEach(q => {
+                text += `${q.rank}\t${q.name}\t${q.difficulty}\t${q.url}\n`;
+            });
+            
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied to clipboard! You can now paste this into Google Sheets.');
+            });
+        }
+
+        loadProgress();
+        renderTable();
+    </script>
+</body>
+</html>
+
